@@ -25,7 +25,7 @@ if __name__ == "__main__":
             hid=128,
             out_dim=64,
             dropout=0.01,
-            layers=2,
+            layers=4,
             edge_mlp=True,
         ),
         train=train_cfg,
@@ -33,7 +33,7 @@ if __name__ == "__main__":
         data_class=data_class,
         model_class=GCN.model,
     )
-    # print(run(cfg))
+    print(run(cfg))
 
     cfg = RunConfig(
         seed=0,
@@ -53,7 +53,7 @@ if __name__ == "__main__":
         data_class=data_class,
         model_class=GraphSAGE.model,
     )
-    # print(run(cfg))
+    print(run(cfg))
 
     cfg = RunConfig(
         seed=0,
@@ -72,7 +72,7 @@ if __name__ == "__main__":
         data_class=data_class,
         model_class=GIN.model,
     )
-    # print(run(cfg))
+    print(run(cfg))
 
     cfg = RunConfig(
         seed=0,
@@ -88,11 +88,12 @@ if __name__ == "__main__":
             edge_mlp=True,
         ),
         train=train_cfg,
-        tags={"note": "baseline"},
+        tags={"note": ""},
         data_class=data_class,
         model_class=GAT.model,
     )
-    # print(run(cfg))
+    print(run(cfg))
+
     data_load = data_class.loader(data_cfg)
     print(data_load)
     pna_deg = PNA.model.get_degree_histogram(data_load)
