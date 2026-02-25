@@ -1,0 +1,80 @@
+{
+  "data_cfg": {
+    "batch_size": 64,
+    "k": 8,
+    "msg_type": "knn",
+    "n_points": 20,
+    "n_samples": 1000,
+    "num_features": 2,
+    "num_workers": 0,
+    "shuffle": true,
+    "val_frac": 0.2
+  },
+  "data_class": "data.Delaunay",
+  "model_cfg": {
+    "aggregators": [
+      "mean",
+      "min",
+      "max",
+      "std"
+    ],
+    "deg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      26,
+      122,
+      364,
+      862,
+      1432,
+      2015,
+      2285,
+      2333,
+      2187,
+      1915,
+      1504,
+      1200,
+      914,
+      644,
+      418,
+      285,
+      260,
+      191,
+      142,
+      101
+    ],
+    "divide_input": false,
+    "dropout": 0.01,
+    "edge_dim": null,
+    "edge_mlp": true,
+    "hid": 128,
+    "in_dim": 2,
+    "layers": 3,
+    "name": "PNA",
+    "out_dim": 64,
+    "post_layers": 3,
+    "pre_layers": 3,
+    "scalers": [
+      "identity",
+      "amplification",
+      "attenuation"
+    ],
+    "towers": 8,
+    "train_norm": true
+  },
+  "model_class": "models.PNA.model",
+  "seed": 0,
+  "tags": {
+    "note": "baseline"
+  },
+  "train": {
+    "epochs": 3000,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  }
+}
