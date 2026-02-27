@@ -1,5 +1,5 @@
 from run import *
-from models import GAT, GCN, GIN, PNA, GraphSAGE
+from models import GAT, GCN, GIN, PNA, GraphSAGE, graphGPS
 from data import *
 from utils import save_pred_gif
 
@@ -8,7 +8,7 @@ if __name__ == "__main__":
     data_cfg = Delaunay.Config(
         n_samples=1000,
         val_frac=0.2,
-        n_points=50,
+        n_points=100,
         batch_size=64,
         msg_type="knn",
         k=8,
@@ -29,11 +29,11 @@ if __name__ == "__main__":
             edge_mlp=True,
         ),
         train=train_cfg,
-        tags={"note": "baseline"},
+        tags={"note": ""},
         data_class=data_class,
         model_class=GCN.model,
     )
-    print(run(cfg))
+    # print(run(cfg))
 
     cfg = RunConfig(
         seed=0,
@@ -49,11 +49,11 @@ if __name__ == "__main__":
             aggr="mean",
         ),
         train=train_cfg,
-        tags={"note": "baseline"},
+        tags={"note": ""},
         data_class=data_class,
         model_class=GraphSAGE.model,
     )
-    print(run(cfg))
+    # print(run(cfg))
 
     cfg = RunConfig(
         seed=0,
@@ -72,7 +72,7 @@ if __name__ == "__main__":
         data_class=data_class,
         model_class=GIN.model,
     )
-    print(run(cfg))
+    # print(run(cfg))
 
     cfg = RunConfig(
         seed=0,
@@ -92,7 +92,7 @@ if __name__ == "__main__":
         data_class=data_class,
         model_class=GAT.model,
     )
-    print(run(cfg))
+    # print(run(cfg))
 
     data_load = data_class.loader(data_cfg)
     print(data_load)
@@ -117,8 +117,29 @@ if __name__ == "__main__":
             edge_mlp=True,
         ),
         train=train_cfg,
-        tags={"note": "baseline"},
+        tags={"note": ""},
         data_class=data_class,
         model_class=PNA.model,
+    )
+    # print(run(cfg))
+    cfg = RunConfig(
+        seed=0,
+        data_cfg=data_cfg,
+        model_cfg=graphGPS.Config(
+            in_dim=2,
+            hid=128,
+            out_dim=64,
+            dropout=0.01,
+            layers=4,
+            heads=8,
+            attn_dropout=0.0,
+            edge_mlp=True,
+            attn_type="multihead",
+            redraw_interval=None,
+        ),
+        train=train_cfg,
+        tags={"note": ""},
+        data_class=data_class,
+        model_class=graphGPS.model,
     )
     print(run(cfg))

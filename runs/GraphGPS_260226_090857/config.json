@@ -1,0 +1,41 @@
+{
+  "data_cfg": {
+    "batch_size": 64,
+    "k": 8,
+    "msg_type": "knn",
+    "n_points": 50,
+    "n_samples": 1000,
+    "num_features": 2,
+    "num_workers": 0,
+    "shuffle": true,
+    "val_frac": 0.2
+  },
+  "data_class": "data.Delaunay",
+  "model_cfg": {
+    "attn_dropout": 0.0,
+    "attn_type": "multihead",
+    "dropout": 0.01,
+    "edge_mlp": true,
+    "heads": 8,
+    "hid": 128,
+    "in_dim": 2,
+    "layers": 4,
+    "name": "GraphGPS",
+    "num_edge_embeddings": 1,
+    "num_node_embeddings": 28,
+    "out_dim": 64,
+    "pe_dim": 8,
+    "pe_in_dim": 2,
+    "redraw_interval": null
+  },
+  "model_class": "models.graphGPS.model",
+  "seed": 0,
+  "tags": {
+    "note": ""
+  },
+  "train": {
+    "epochs": 3000,
+    "lr": 0.0003,
+    "weight_decay": 0.001
+  }
+}

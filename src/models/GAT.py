@@ -54,8 +54,6 @@ class model(nn.Module):
                 )
             )
 
-            in_ch = out_ch * heads if concat else out_ch
-
         if cfg.edge_mlp:
             self.edge_mlp = EdgeMLP(cfg.out_dim)
 
